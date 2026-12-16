@@ -93,7 +93,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .nxmodelhead{display:flex}.nxmodelhead>button{flex:1 1 auto}.nxmodelhead>button.nxponly{flex:0 0 auto;width:auto!important}
 .nxlong{display:none}.nxshort{display:inline}
 .nxchip{width:34px!important;height:30px!important;font-size:16px!important}.nxchip>sup{font-size:11px!important}
+.nxiemrow{height:40px}.nxiemname{overflow:hidden}
+.nxiemname>a,.nxiemname>span:not(.nxponly){display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.nxiemname>.nxponly{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
+@media (max-width:480px){.nxiemrow{height:58px}.nxiemname>a,.nxiemname>span:not(.nxponly){-webkit-line-clamp:2}}
 @media (max-width:380px){.nxiemgrid{grid-template-columns:minmax(0,1fr) 40px repeat(5,34px)!important}.nxchip{width:31px!important;height:28px!important;font-size:15px!important}}
 </style>
 </helmet>
@@ -341,8 +345,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 </sc-for>
 </div>
 <sc-for list="{{iemRows}}" as="r" hint-placeholder-count="12">
-<div role="row" class="nxiemgrid" style="display: grid; grid-template-columns: minmax(150px, 1.4fr) 64px minmax(110px, 1fr) repeat(5, 58px); align-items: center; background: {{r.bg}}; border-bottom: 1px solid #ddd">
-<div role="cell" style="padding: 6px 8px; min-width: 0"><sc-if value="{{r.hasUrl}}" hint-placeholder-val="{{ true }}"><a href="{{r.url}}" target="_blank" rel="noopener" style="font-weight: 700">{{r.model}}</a></sc-if><sc-if value="{{r.noUrl}}" hint-placeholder-val="{{ false }}"><span style="font-weight: 700">{{r.model}}</span></sc-if><span class="nxponly" style="margin-top: 2px; font-family: Cousine, 'Courier New', monospace; font-size: 11px; color: #333">{{r.drivers}}</span></div>
+<div role="row" class="nxiemgrid nxiemrow" style="display: grid; grid-template-columns: minmax(150px, 1.4fr) 64px minmax(110px, 1fr) repeat(5, 58px); align-items: center; background: {{r.bg}}; border-bottom: 1px solid #ddd">
+<div role="cell" class="nxiemname" style="padding: 6px 8px; min-width: 0"><sc-if value="{{r.hasUrl}}" hint-placeholder-val="{{ true }}"><a href="{{r.url}}" target="_blank" rel="noopener" style="font-weight: 700">{{r.model}}</a></sc-if><sc-if value="{{r.noUrl}}" hint-placeholder-val="{{ false }}"><span style="font-weight: 700">{{r.model}}</span></sc-if><span class="nxponly" style="margin-top: 2px; font-family: Cousine, 'Courier New', monospace; font-size: 11px; color: #333">{{r.drivers}}</span></div>
 <div role="cell" class="nxiem-p" style="padding: 6px 8px; font-family: Cousine, 'Courier New', monospace; font-size: 12px">{{r.price}}</div>
 <div role="cell" class="nxiem-pd" style="padding: 6px 8px; font-family: Cousine, 'Courier New', monospace; font-size: 11px">{{r.drivers}}</div>
 <sc-for list="{{r.chips}}" as="c" hint-placeholder-count="5">
