@@ -97,13 +97,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 .nxrow>.nxr-o::before{content:"\00a0·\00a0"}
 .nxinline{display:flex;flex-direction:column;gap:10px;padding:2px 12px 14px;background:#aaa;border-bottom:1px solid #555}
 .nxiemtable{min-width:0!important}
-.nxiemgrid{grid-template-columns:minmax(0,1fr) repeat(5,38px)!important}
+.nxiemgrid{grid-template-columns:minmax(0,1fr) 44px repeat(5,38px)!important}
+[role=cell].nxiem-p{padding:6px 2px!important;font-size:11px!important;text-align:center}[role=columnheader].nxiem-p>button{padding:5px 2px!important;text-align:center!important}
 .nxiem-pd{display:none!important}
 .nxponly{display:block}
 .nxmodelhead{display:flex}.nxmodelhead>button{flex:1 1 auto}.nxmodelhead>button.nxponly{flex:0 0 auto;width:auto!important}
 .nxlong{display:none}.nxshort{display:inline}
 .nxchip{width:34px!important;height:30px!important;font-size:16px!important}.nxchip>sup{font-size:11px!important}
 }
+@media (max-width:380px){.nxiemgrid{grid-template-columns:minmax(0,1fr) 40px repeat(5,34px)!important}.nxchip{width:31px!important;height:28px!important;font-size:15px!important}}
 </style>
 </head>
 <body>
