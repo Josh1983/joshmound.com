@@ -5,7 +5,7 @@ The prototype's template markup (sc-if / sc-for / {{path}} bindings) is compiled
 render function; its script (constants + class Component extends DCLogic) is kept as is, with
 DCLogic supplied as a thin Preact component. Uploaded files (/_blob/...) become local files.
 """
-import html, json, os, re, shutil, sys
+import hashlib, html, json, os, re, shutil, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
@@ -217,6 +217,9 @@ app = ('// JoshMoundWeb. Built from the NextPrototype design canvas by build.py.
        + script.strip('\n') + '\n\n' + tpl_js + SITE_JS
        + 'render(_h(Site, ' + json.dumps(default_props) + "), document.getElementById('app'));\n")
 
+# a new address whenever app.js changes, so a cached old script is never paired with a new page
+APP_VERSION = hashlib.sha256(app.encode('utf-8')).hexdigest()[:10]
+
 # ---------- crawlable copy for search engines and readers without JavaScript
 data_line = next(l for l in script.split('\n') if l.startswith('const DATA = '))
 DATA = json.loads(data_line[len('const DATA = '):].rstrip().rstrip(';'))
@@ -268,7 +271,7 @@ html,body{{margin:0;background:#545454}}
 <body>
 <div id="app"></div>
 {noscript}
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v={APP_VERSION}"></script>
 </body>
 </html>
 '''
